@@ -59,6 +59,12 @@ print()
 print('\033[1mGetting partition count, crtc count for partition 0, and info for crtc 0.0\033[m')
 site = libgamma.Site(method)
 print(site.partitions_available)
+print()
+
+print('\033[1mGetting the file descriptor used by the site\033[m')
+print(site.get_fd())
+print()
+
 partition = libgamma.Partition(site, 0)
 print(partition.crtcs_available)
 crtc = libgamma.CRTC(partition, 0)

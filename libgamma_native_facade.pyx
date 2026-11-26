@@ -481,6 +481,16 @@ Restore the gamma ramps all CRTC:s with a site to the system settings
 '''
 
 
+cdef extern int libgamma_get_fd(libgamma_site_state *this) nogil
+'''
+Get the file descriptor used to communicate with the display server
+
+@param   this  The site state
+@return        The file descriptor, or -1 if the adjustment method does not
+               use a file descriptor to communicate with the display server
+'''
+
+
 cdef extern int libgamma_partition_initialise(libgamma_partition_state *this, libgamma_site_state* site, size_t partition) nogil
 '''
 Initialise an allocated partition state
@@ -879,6 +889,21 @@ def libgamma_native_site_restore(this : int) -> int:
     this_ = <libgamma_site_state *><void *>this_address
     r = int(libgamma_site_restore(this_))
     return int(errno) if r == -1 else r
+
+
+def libgamma_native_site_get_fd(this : int) -> int:
+    '''
+    Get the file descriptor used to communicate with the display server
+
+    @param   this  The site state
+    @return        The file descriptor, or -1 if the adjustment method does not
+                   use a file descriptor to communicate with the display server
+    '''
+    cdef size_t this_address
+    cdef libgamma_site_state *this_
+    this_address = <size_t>this
+    this_ = <libgamma_site_state *><void *>this_address
+    return int(libgamma_get_fd(this_))
 
 
 def libgamma_native_partition_create(site : int, partition : int) -> tuple:

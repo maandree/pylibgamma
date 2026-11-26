@@ -936,6 +936,17 @@ class Site:
             raise create_error(r)
 
 
+    def get_fd(self) -> int:
+        '''
+        Get the file descriptor used to communicate with the display server
+
+        @return  The file descriptor, or -1 if the adjustment method does not
+                 use a file descriptor to communicate with the display server
+        '''
+        from libgamma_native_facade import libgamma_native_site_get_fd
+        return libgamma_native_site_get_fd(self._state)
+
+
 class Partition:
     '''
     Partition state
